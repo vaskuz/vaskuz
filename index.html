@@ -1,1 +1,444 @@
-<h1>Hello</h1>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Василий Кузовков — KZVKV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1A44C2;
+      --blue-dark:  #0D2B8C;
+      --blue-deep:  #1565C0;
+      --blue-light: #42A5F5;
+      --sky:        #4FC3F7;
+      --white:      #FFFFFF;
+      --text-dark:  #1A237E;
+      --card-bg:    #F5F7FA;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 50%, var(--blue-light) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(79, 195, 247, 0.08);
+      top: -200px; right: -200px;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: -150px; left: -100px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 100px;
+      padding: 6px 20px;
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-name {
+      font-size: clamp(48px, 10vw, 96px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-brand {
+      font-size: clamp(14px, 2.5vw, 18px);
+      font-weight: 600;
+      color: var(--sky);
+      letter-spacing: 0.25em;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-desc {
+      margin-top: 32px;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 400;
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--blue);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.6);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* SECTIONS */
+    section { padding: 96px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+
+    /* ROLES */
+    .roles { background: var(--card-bg); }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .role-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 2px 16px rgba(26, 68, 194, 0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .role-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26, 68, 194, 0.12); }
+
+    .role-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .role-icon svg { width: 24px; height: 24px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .role-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .role-text {
+      font-size: 14px;
+      font-weight: 400;
+      color: #5C6BC0;
+      line-height: 1.6;
+    }
+
+    /* COMPANIES */
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .company-card {
+      border-radius: 16px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .company-card.blue {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color: white;
+    }
+    .company-card.light {
+      background: var(--card-bg);
+      border: 1.5px solid #E3E8F0;
+    }
+
+    .company-card::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      top: -80px; right: -60px;
+    }
+
+    .company-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .company-card.blue .company-name { color: white; }
+    .company-card.light .company-name { color: var(--text-dark); }
+
+    .company-sphere {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .company-card.blue .company-sphere { color: rgba(255,255,255,0.75); }
+    .company-card.light .company-sphere { color: #5C6BC0; }
+
+    .company-link {
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+    }
+    .company-card.blue .company-link { color: var(--sky); }
+    .company-card.light .company-link { color: var(--blue); }
+
+    /* TOPICS */
+    .topics { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%); }
+    .topics .section-label { color: var(--sky); }
+    .topics .section-title { color: white; }
+
+    .topics-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .topic-chip {
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 100px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 500;
+      color: white;
+    }
+
+    /* CONTACT */
+    .contact { text-align: center; }
+
+    .contact-box {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      border-radius: 24px;
+      padding: 64px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(79,195,247,0.08);
+      top: -150px; right: -100px;
+    }
+
+    .contact-box .section-label { color: var(--sky); }
+    .contact-box .section-title { color: white; margin-bottom: 32px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    @media (max-width: 600px) {
+      section { padding: 64px 20px; }
+      .contact-box { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Предприниматель · Коуч · Лектор</div>
+    <h1 class="hero-name">Василий<br>Кузовков</h1>
+    <div class="hero-brand">KZVKV</div>
+    <p class="hero-desc">
+      Строю бизнесы в энергетике и IT, развиваю лидеров через коучинг,
+      делюсь знаниями об ИИ и автоматизации.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Связаться</a>
+      <a href="#roles" class="btn-outline">Узнать больше</a>
+    </div>
+  </section>
+
+  <!-- РОЛИ -->
+  <section class="roles" id="roles">
+    <div class="container">
+      <div class="section-label">Чем занимаюсь</div>
+      <div class="section-title">Три направления</div>
+      <div class="roles-grid">
+
+        <div class="role-card">
+          <div class="role-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="role-title">Предпринимательство</div>
+          <p class="role-text">Основатель и директор компаний в сфере строительства энергообъектов и разработки ПО для энергетики.</p>
+        </div>
+
+        <div class="role-card">
+          <div class="role-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <div class="role-title">Коучинг</div>
+          <p class="role-text">Сертифицированный коуч ECP12 (Сколково). Индивидуальные и групповые сессии для руководителей и предпринимателей.</p>
+        </div>
+
+        <div class="role-card">
+          <div class="role-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="role-title">Общественная деятельность</div>
+          <p class="role-text">Вице-председатель Свердловского отделения «Опора России». Поддержка малого и среднего предпринимательства.</p>
+        </div>
+
+        <div class="role-card">
+          <div class="role-icon">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="role-title">Лекции и выступления</div>
+          <p class="role-text">Выступаю по приглашению на тему лидерства, автоматизации бизнеса и искусственного интеллекта.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- КОМПАНИИ -->
+  <section id="companies">
+    <div class="container">
+      <div class="section-label">Бизнес</div>
+      <div class="section-title">Компании</div>
+      <div class="companies-grid">
+
+        <div class="company-card blue">
+          <div class="company-name">ИК Энергософт</div>
+          <div class="company-sphere">Строительство подстанций 220 кВ и выше</div>
+          <a href="https://энергософт.рф" class="company-link" target="_blank">энергософт.рф →</a>
+        </div>
+
+        <div class="company-card light">
+          <div class="company-name">АВАСС</div>
+          <div class="company-sphere">Разработка программного обеспечения в сфере энергетики</div>
+          <a href="https://avass.ru" class="company-link" target="_blank">avass.ru →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ТЕМЫ ВЫСТУПЛЕНИЙ -->
+  <section class="topics">
+    <div class="container">
+      <div class="section-label">Экспертиза</div>
+      <div class="section-title">Темы лекций и выступлений</div>
+      <div class="topics-list">
+        <div class="topic-chip">Лидерство</div>
+        <div class="topic-chip">Искусственный интеллект</div>
+        <div class="topic-chip">Автоматизация бизнеса</div>
+        <div class="topic-chip">Коучинг руководителей</div>
+        <div class="topic-chip">Предпринимательство</div>
+        <div class="topic-chip">МСП и поддержка бизнеса</div>
+        <div class="topic-chip">Управление командой</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="section-label">Контакт</div>
+        <div class="section-title">Готов к диалогу</div>
+        <a href="mailto:v@kzvkv.ru" class="btn-primary">Написать письмо</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Василий Кузовков · KZVKV</strong> &nbsp;·&nbsp; Екатеринбург, Россия
+  </footer>
+
+</body>
+</html>
